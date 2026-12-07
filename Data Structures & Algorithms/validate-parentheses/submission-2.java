@@ -1,0 +1,26 @@
+class Solution {
+    public boolean isValid(String s) {
+        if (s.length() % 2 != 0) return false;
+
+        Stack<Character> stack = new Stack<>();
+        Map<Character, Character> closeToOpen = Map.of(
+            ')', '(',
+            ']', '[',
+            '}', '{'
+        );
+
+        for(char c : s.toCharArray()) {
+            if(closeToOpen.containsKey(c)) {
+                if (stack.isEmpty() || stack.peek() != closeToOpen.get(c)) {
+                    return false;
+                } 
+                stack.pop();
+            } else {
+                stack.push(c);
+            }
+        }
+    
+    return stack.isEmpty();
+    
+    }
+}
